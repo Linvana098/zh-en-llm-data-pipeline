@@ -13,7 +13,7 @@ pretrain_data_engine.src
 - decontaminate:     防污染检测（n-gram overlap）
 - tokenizer_trainer: SentencePiece Tokenizer 训练
 - tokenize_and_pack: Tokenize + Packing（生成 bin/idx）
-- mixture_builder:   Data Mixture 构建（4组配比）
+- mixture_builder:   Data Mixture 构建（3组配比）
 - data_report:       数据质量报告生成（含PPL分布图）
 
 数据流：

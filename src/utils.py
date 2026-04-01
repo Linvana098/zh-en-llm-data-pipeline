@@ -2,7 +2,6 @@
 通用工具模块
 ============
 提供配置加载、目录创建、文件读写、日志系统等基础功能。
-所有其他模块均依赖此模块，确保耦合正确。
 """
 
 import os
@@ -81,7 +80,7 @@ def ensure_dirs(config: Dict[str, Any]) -> None:
     - ppl_scored/zh, ppl_scored/en, ppl_scored/zh/high_quality, ...
     - decontaminated/zh, decontaminated/en
     - tokenizer, tokenized, benchmarks, reports
-    - mixtures/mix_a, mix_b, mix_c, mix_d
+    - mixtures/mix_a, mix_b, mix_c
 
     Args:
         config: 全局配置字典
