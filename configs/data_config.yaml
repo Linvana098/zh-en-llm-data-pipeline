@@ -1,0 +1,114 @@
+# ==========================================
+# 中英文混合预训练数据工程系统 - 全局配置
+# ==========================================
+# 模块化、可复现、可扩展
+# 所有路径相对于项目根目录
+
+# ===== 路径配置 =====
+paths:
+  raw_dir: "data/raw"
+  detected_dir: "data/detected"
+  cleaned_dir: "data/cleaned"
+  deduped_dir: "data/deduped"
+  ppl_scored_dir: "data/ppl_scored"
+  decontaminated_dir: "data/decontaminated"
+  tokenizer_dir: "data/tokenizer"
+  tokenized_dir: "data/tokenized"
+  mixtures_dir: "data/mixtures"
+  benchmarks_dir: "data/benchmarks"
+  reports_dir: "reports"
+
+# ===== 语言检测 =====
+lang_detect:
+  confidence_threshold: -4
+  supported_langs: ["zh", "en"]
+
+# ===== 中文清洗 =====
+clean_zh:
+  min_length: 50
+  max_length: 200000
+  min_zh_ratio: 0.3
+  remove_html: true
+  traditional_to_simplified: true
+  remove_urls: true
+  remove_emails: true
+
+# ===== 英文清洗 =====
+clean_en:
+  min_length: 100
+  max_length: 200000
+  min_en_ratio: 0.3
+  remove_html: true
+  remove_urls: true
+  remove_emails: true
+  max_symbol_ratio: 0.3
+
+# ===== 去重 =====
+dedup:
+  method: "minhash"
+  minhash_num_perm: 128
+  minhash_threshold: 0.7
+  minhash_ngram: 5
+
+# ===== PPL 困惑度打分 =====
+ppl_scorer:
+  enabled: true
+  zh_model: "uer/gpt2-chinese-cluecorpussmall"
+  en_model: "openai-community/gpt2"
+  device: "auto"
+  max_length: 512
+  stride: 384
+  zh_low_threshold: 1.0
+  zh_high_threshold: 18.0
+  en_low_threshold: 1.0
+  en_high_threshold: 50.0
+
+# ===== 防污染 =====
+decontaminate:
+  ngram_size: 13
+  en_overlap_threshold: 0.3
+  zh_overlap_threshold: 0.02
+
+# ===== SentencePiece Tokenizer =====
+tokenizer:
+  model_type: "bpe"
+  vocab_size: 50000
+  character_coverage: 1.0
+  byte_fallback: true
+  max_sentence_length: 16384
+  num_threads: 32
+  train_sample_size: 5000000
+  special_tokens:
+    - "<bos>"
+    - "<eos>"
+    - "<pad>"
+    - "<unk>"
+
+# ===== Packing =====
+packing:
+  seq_len: 2048
+  eos_token: "<eos>"
+  dtype: "uint16"
+
+# ===== Data Mixture 配置 =====
+mixtures:
+  mix_a:
+    name: "Mix-A（中文主导）"
+    zh_ratio: 0.70
+    en_ratio: 0.30
+    description: "中文百科+新闻为主，英文少量"
+  mix_b:
+    name: "Mix-B（均衡）"
+    zh_ratio: 0.50
+    en_ratio: 0.50
+    description: "中英文各类别均匀分布"
+  mix_c:
+    name: "Mix-C（英文主导）"
+    zh_ratio: 0.30
+    en_ratio: 0.70
+    description: "英文网页+wiki为主，中文少量"
+
+# ===== 验证集 =====
+validation:
+  val_ratio: 0.02
+  seed: 42

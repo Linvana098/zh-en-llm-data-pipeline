@@ -1,0 +1,30 @@
+# 基础
+numpy>=1.24.0
+pandas>=2.0.0
+tqdm>=4.65.0
+pyyaml>=6.0
+
+# 语言检测
+langid >=1.1.6
+
+# 中文处理
+opencc-python-reimplemented>=0.1.7
+
+# 英文处理
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 去重
+datasketch>=1.6.0
+mmh3>=3.0.0
+
+# Tokenizer
+sentencepiece>=0.1.99
+
+# PPL 打分
+torch>=2.0.0
+transformers>=4.30.0
+
+# 可视化与报告
+matplotlib>=3.7.0
+seaborn>=0.12.0
