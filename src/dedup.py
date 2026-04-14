@@ -153,8 +153,7 @@ def run_deduplication(config: Dict) -> Dict:
 
     all_stats = {}
 
-    # for lang in ["zh", "en"]:
-    for lang in ["en"]:
+    for lang in ["zh", "en"]:
         logger.info(f"\n{'='*50}")
         logger.info(f"去重 [{lang}] 语料...")
 

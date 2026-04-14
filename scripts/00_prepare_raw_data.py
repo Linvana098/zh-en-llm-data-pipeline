@@ -3,39 +3,6 @@
 ========================
 将从各处下载的不同格式语料，统一转换为项目标准 JSONL 格式。
 
-支持的输入格式：
-- .jsonl / .jsonl.gz / .jsonl.zst  (JSON Lines)
-- .json / .json.gz                  (单个 JSON 数组/对象)
-- .parquet                          (Apache Parquet)
-- .txt / .txt.gz                    (纯文本，每个文件一篇文档)
-- .csv / .csv.gz / .tsv             (表格数据)
-
-输出：data/raw/chinese/*.jsonl 和 data/raw/english/*.jsonl
-
-使用方法：
-  1. 将下载的语料放入 data/downloads/ 目录，按来源分子目录：
-     data/downloads/
-     ├── zhwiki/              # 中文维基
-     │   └── zhwiki_articles.jsonl.gz
-     ├── thucnews/            # THUCNews
-     │   └── *.txt
-     ├── c4_en/               # C4 英文
-     │   ├── c4-train.00000-of-01024.json.gz
-     │   └── ...
-     ├── pile/                # The Pile
-     │   └── *.jsonl.zst
-     ├── skywork/             # SkyPile
-     │   └── *.parquet
-     ├── wudao/               # WuDaoCorpora
-     │   └── *.json.gz
-     └── mmlu/                # Benchmark
-         ├── test/
-         │   └── *.csv
-         └── ...
-
-  2. 编辑本脚本底部的 SOURCE_CONFIG，指定每个来源的：
-     - 路径、语言、格式、文本字段名
-  3. 运行: python scripts/00_prepare_raw_data.py
 """
 
 import os
